@@ -1,0 +1,52 @@
+python_library_host {
+    name: "bluetooth_test",
+    pkg_path: "bluetooth_test",
+    srcs: ["bluetooth_base_test.py"],
+    libs: [
+        "mobly",
+        "utilities",
+    ],
+    device_common_data: [
+        // Package the snippet with the mobly test
+        ":AutomotiveSnippet",
+        ":PhoneSnippet",
+    ],
+}
+
+python_test_host {
+    name: "BluetoothSMSBaseTest",
+    main: "bluetooth_sms_base_test.py",
+    srcs: ["bluetooth_sms_base_test.py"],
+    libs: [
+        "mobly",
+        "utilities",
+        "bluetooth_test",
+    ],
+    test_suites: [
+        "catbox",
+    ],
+    test_options: {
+        unit_test: false,
+    },
+    device_common_data: [
+        // Package the snippet with the mobly test
+        ":AutomotiveSnippet",
+        ":PhoneSnippet",
+    ],
+}
+
+python_library_host {
+    name: "BluetoothSMSTestLibrary",
+    pkg_path: "bluetooth_sms_test",
+    srcs: ["bluetooth_sms_base_test.py"],
+    libs: [
+        "mobly",
+        "utilities",
+        "bluetooth_test",
+    ],
+    device_common_data: [
+        // Package the snippet with the mobly test
+        ":AutomotiveSnippet",
+        ":PhoneSnippet",
+    ],
+}

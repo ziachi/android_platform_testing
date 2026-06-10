@@ -1,0 +1,20 @@
+package {
+    default_team: "trendy_team_android_testing_experiences",
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+java_test_host {
+    name: "CoverageSmokeTest",
+
+    srcs: ["src/**/*.java"],
+    test_suites: ["general-tests"],
+
+    libs: [
+        "tradefed",
+        "junit",
+    ],
+
+    device_common_data: [
+        ":CoverageInstrumentationSampleTest",
+    ],
+}
